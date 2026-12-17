@@ -2,7 +2,8 @@
 
 Moduł **Asystent Formalności**, który stworzyłam w ramach konkursowego prototypu **Obywatel AI**. Aplikacja pomaga obywatelom zaplanować formalności urzędowe i zrozumieć pisma z urzędów, zamiast przeszukiwania wielu stron i formularzy.
 
-**Demo:** https://mobywatel-asystent-formalnosci.onrender.com/aplikacja
+**Demo:** 
+-------------------------
 
 > **Gdzie znaleźć Asystenta Formalności:** po uruchomieniu aplikacji moja funkcja znajduje się w **prawym górnym rogu ekranu jako ikonka** — kliknij ją, aby otworzyć Asystenta Formalności.
 
