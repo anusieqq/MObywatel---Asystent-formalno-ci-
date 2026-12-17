@@ -1,3 +1,80 @@
+# Asystent Formalności — Obywatel AI
+
+Moduł **Asystent Formalności**, który stworzyłam w ramach konkursowego prototypu **Obywatel AI**. Aplikacja pomaga obywatelom zaplanować formalności urzędowe i zrozumieć pisma z urzędów, zamiast przeszukiwania wielu stron i formularzy.
+
+**Demo:** https://mobywatel-asystent-formalnosci.onrender.com/aplikacja
+
+> **Gdzie znaleźć Asystenta Formalności:** po uruchomieniu aplikacji moja funkcja znajduje się w **prawym górnym rogu ekranu jako ikonka** — kliknij ją, aby otworzyć Asystenta Formalności.
+
+### Mój wkład
+
+Stworzyłam moduł Asystenta Formalności, obejmujący:
+
+- **Planowanie formalności** dla sytuacji życiowych, takich jak przeprowadzka, zakup samochodu czy rozpoczęcie pierwszej pracy. Asystent zadaje krótkie pytania dopasowane do sprawy i tworzy plan kroków z oficjalnymi źródłami.
+- **Śledzenie postępu** w sekcji „Moje sprawy”: plany, zadania, oznaczenie wykonanych kroków i zapis w przeglądarce.
+- **Wyjaśnianie pism urzędowych** z pliku PDF, zdjęcia lub wklejonego tekstu: podsumowanie, wykryte czynności i terminy, wyjaśnianie fragmentów oraz pytania o treść pisma.
+- **Tryb demonstracyjny**, który przejmuje działanie po wyczerpaniu limitu API modelu i wyraźnie oznacza odpowiedzi demonstracyjne.
+
+### Technologie
+
+- **Python** — serwer HTTP i endpointy API aplikacji.
+- **HTML, CSS, JavaScript** — interfejs w przeglądarce.
+- **Bielik 11B v3** przez platformę Fabryka AI (API zgodne z OpenAI) — generowanie planów i analiza treści pism.
+- **BM25** — lokalna wyszukiwarka po kopiach kart usług gov.pl, używana do doboru oficjalnych źródeł.
+- **PyMuPDF, Pillow, pytesseract / Tesseract OCR** — odczyt dokumentów PDF i zdjęć.
+- **localStorage i IndexedDB** — zapis postępu i spraw po stronie przeglądarki.
+- **Docker i Render** — konteneryzacja i publiczne wdrożenie prototypu.
+- **Testy regresji** kluczowych zachowań asystenta.
+
+### Jak uruchomić aplikację
+
+**Wersja demonstracyjna (bez instalacji):** otwórz https://mobywatel-asystent-formalnosci.onrender.com/aplikacja — prototyp działa w przeglądarce i nie wymaga logowania. Jeśli bezpłatna instancja na Renderze była nieaktywna, pierwsze ładowanie może potrwać dłużej.
+
+**Uruchomienie lokalne** (wymagany Python 3.9 lub nowszy):
+
+```bash
+git clone https://github.com/anusieqq/MObywatel---Asystent-formalno-ci-.git
+cd MObywatel---Asystent-formalno-ci-
+cp .env.example .env   # uzupełnij klucze API (patrz niżej)
+set -a; . ./.env; set +a
+python3 serwer/server.py
+```
+
+Następnie otwórz w przeglądarce http://127.0.0.1:8790/aplikacja. Serwer korzysta z biblioteki standardowej Pythona, więc podstawowe uruchomienie nie wymaga `pip install`. Po uruchomieniu aplikacji Asystent Formalności znajduje się w prawym górnym rogu ekranu jako ikonka.
+
+**Uruchomienie w Dockerze:**
+
+```bash
+cp .env.example .env   # uzupełnij klucze API
+docker compose up --build
+```
+
+Aplikacja będzie dostępna pod http://127.0.0.1:8790/aplikacja.
+
+**Konfiguracja modelu dla Asystenta Formalności:** moduł korzysta z polskiego modelu Bielik 11B v3 przez Fabryka AI. W pliku `.env` ustaw:
+
+```bash
+DOC_AI_BASE_URL=https://fabryka.ai/v1
+DOC_AI_MODEL=bielik-11b-v3
+DOC_AI_API_KEY=<twój-klucz>
+```
+
+Do odczytu PDF-ów i zdjęć (OCR) zainstaluj dodatkowo zależności z `requirements-doc-ai.txt` oraz Tesseract OCR z językiem polskim. Bez klucza API aplikacja uruchamia się w trybie demonstracyjnym z oznaczonymi odpowiedziami przykładowymi. Darmowy plan Fabryka AI ma limit 10 generacji dziennie — nie przesyłaj prawdziwych pism z danymi osobowymi.
+
+**Testy regresji:**
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+**Bezpieczeństwo:** serwer nie ma logowania i domyślnie słucha tylko na `127.0.0.1`. Nie wystawiaj go do internetu bez własnej ochrony, ponieważ każdy, kto uzyska dostęp do adresu, korzystałby z Twoich kluczy API.
+
+### Uwaga
+
+Niezależny prototyp konkursowy. Nie jest oficjalną usługą administracji publicznej ani aplikacją mObywatel, nie łączy się z rejestrami państwowymi i nie podejmuje decyzji administracyjnych. Szczegółowy opis dla jury znajduje się w pliku `INSTRUKCJA_KONKURSOWA.txt`.
+
+---
+
 # mObywatel.ai: pełna wersja prototypu do uruchomienia u siebie
 
 Instrukcja konkursowa z opisem projektu, uruchomieniem, technologiami i
